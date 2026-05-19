@@ -1,8 +1,11 @@
 import { useState } from "react";
 import axios from "axios";
 import { Link, useNavigate } from "react-router-dom";
+import { useDispatch } from "react-redux";
+import { loginSuccess } from "../redux/authSlice";
 
 function Login() {
+    const dispatch = useDispatch();
     const navigate = useNavigate();
 
     const [form, setForm] = useState({
@@ -25,8 +28,12 @@ function Login() {
         try {
             const res = await axios.post("http://localhost:5001/api/auth/login", form);
 
-            localStorage.setItem("token", res.data.token);
-            localStorage.setItem("user", JSON.stringify(res.data.user));
+            dispatch(
+                loginSuccess({
+                    token: res.data.token,
+                    user: res.data.user,
+                })
+            );
 
             navigate("/dashboard");
         } catch (err) {

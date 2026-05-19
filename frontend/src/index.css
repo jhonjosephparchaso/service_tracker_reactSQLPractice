@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap");
+
 * {
   box-sizing: border-box;
 }
@@ -40,17 +42,77 @@ textarea,
 button {
   padding: 10px;
   font-size: 14px;
+  font-family: "Montserrat", sans-serif;
+}
+
+input::placeholder,
+textarea::placeholder {
+  font-family: "Montserrat", sans-serif;
+  color: #777;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 80px;
 }
 
 button {
   cursor: pointer;
-  background: #222;
+  background: #15233d;
   color: white;
   border: none;
+  font-family: "Montserrat", sans-serif;
+}
+
+.message {
+  margin: 20px 30px 0;
 }
 
 .dashboard {
+  min-height: 100vh;
+  background: #f4f6f8;
+}
+
+.dashboard-navbar {
+  background: #15233d;
+  color: white;
+  padding: 18px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.dashboard-navbar h1 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.nav-user {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.nav-user button {
+  background: white;
+  color: #15233d;
+  padding: 8px 14px;
+  border: none;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.dashboard-content {
+  display: grid;
+  grid-template-columns: 1fr 3fr;
+  gap: 25px;
   padding: 30px;
+  align-items: start;
+}
+
+.left-panel,
+.right-panel {
+  width: 100%;
 }
 
 table {
@@ -67,16 +129,23 @@ td {
 }
 
 th {
-  background: #222;
+  background: #15233d;
   color: white;
+}
+
+td button {
+  background: #15233d;
+  color: white;
+  margin-right: 8px;
+  padding: 7px 10px;
+  font-size: 13px;
 }
 
 .form-card {
   background: white;
   padding: 20px;
-  margin-bottom: 25px;
   border-radius: 8px;
-  max-width: 500px;
+  width: 100%;
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.08);
 }
 
@@ -87,4 +156,16 @@ th {
 textarea {
   resize: vertical;
   min-height: 80px;
+}
+
+@media (max-width: 900px) {
+  .dashboard-content {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-navbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
 }
